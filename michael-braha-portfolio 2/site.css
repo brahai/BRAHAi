@@ -8,12 +8,12 @@
   --ink:#1f1b16; --ink-soft:#6f6757;
   --light:#f2ece1; --light-soft:#b3a895;
   --line-l:#d3c8b4; --line-d:#ffffff1f;
-  --orange:#d4733a; --orange:oklch(0.66 0.155 50);
-  --teal:#5a9ca0; --teal:oklch(0.70 0.075 205);
-  --gold:#b89a45; --gold:oklch(0.76 0.09 80);
-  --sage:#6a9a78; --sage:oklch(0.70 0.05 150);
-  --slate:#6878a0; --slate:oklch(0.64 0.035 250);
-  --rose:#b06060; --rose:oklch(0.68 0.085 25);
+  --orange:#d4733a;
+  --teal:#5a9ca0;
+  --gold:#b89a45;
+  --sage:#6a9a78;
+  --slate:#6878a0;
+  --rose:#b06060;
   --serif:"Spectral",Georgia,"Times New Roman",serif;
   --grot:"Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -25,6 +25,7 @@ body{margin:0;background:#efe7da!important;color:#1f1b16!important;font-family:v
   -webkit-font-smoothing:antialiased;overflow-x:clip}
 ::selection{background:var(--orange);color:#fff}
 a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
 img,video{display:block;max-width:100%}
 
 /* ---- backgrounds ---- */
@@ -40,13 +41,7 @@ img,video{display:block;max-width:100%}
   radial-gradient(1000px 760px at 93% 6%,#18201f,transparent 70%),
   radial-gradient(1500px 1100px at 50% 46%,#16171d,transparent 66%),
   radial-gradient(1300px 980px at 58% 101%,#241a14,transparent 72%),
-  #14131a;
-  background:
-  radial-gradient(1100px 820px at 12% -3%,color-mix(in oklab,var(--dark),var(--slate) 26%),transparent 70%),
-  radial-gradient(1000px 760px at 93% 6%,color-mix(in oklab,var(--dark),var(--teal) 20%),transparent 70%),
-  radial-gradient(1500px 1100px at 50% 46%,color-mix(in oklab,var(--dark),var(--slate) 14%),transparent 66%),
-  radial-gradient(1300px 980px at 58% 101%,color-mix(in oklab,var(--dark),var(--orange) 17%),transparent 72%),
-  color-mix(in oklab,var(--dark),var(--slate) 6%)}
+  #14131a}
 
 /* ---- dark-zone transition grid (prototype -> product) ---- */
 .dark-grid{position:absolute;top:0;left:0;right:0;height:235vh;z-index:0;pointer-events:none;
@@ -91,8 +86,7 @@ img,video{display:block;max-width:100%}
   color:var(--nav,#6f6757);transition:color .35s;mix-blend-mode:var(--navblend,normal)}
 .chrome .brand{display:flex;align-items:center;gap:10px;font-weight:700}
 .chrome .gem{width:13px;height:13px;border-radius:50%;background:var(--orange);position:relative;
-  box-shadow:0 0 0 1px #ae5e2f inset,0 1px 5px #c3692f;
-  box-shadow:0 0 0 1px color-mix(in oklab,var(--orange),#000 18%) inset,0 1px 5px color-mix(in oklab,var(--orange),#000 8%)}
+  box-shadow:0 0 0 1px #ae5e2f inset,0 1px 5px #c3692f}
 .chrome nav{display:flex;gap:26px}
 .chrome nav a{position:relative}
 .chrome nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:currentColor;transition:right .35s}
@@ -183,7 +177,7 @@ img,video{display:block;max-width:100%}
 .brahai{position:absolute;left:0;right:0;top:49%;transform:translateY(-50%);z-index:2;
   display:flex;align-items:center;justify-content:center;
   font-family:var(--grot);font-weight:800;text-transform:uppercase;letter-spacing:-.045em;
-  line-height:.8;font-size:23cqw}
+  line-height:.8;font-size:min(13.8vw,155px);font-size:23cqw}
 .brahai .bw,.brahai .stem{
   background:url("assets/brahai-strip.jpg") center/cover;
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
@@ -192,10 +186,9 @@ img,video{display:block;max-width:100%}
 .brahai .stem{display:inline-block;text-transform:lowercase;letter-spacing:0;margin-left:-.01em}
 .brahai .bdot{position:absolute;top:-.05em;left:50%;transform:translateX(-50%);
   width:.21em;height:.21em;border-radius:50%;background:var(--orange);
-  box-shadow:0 0 .12em rgba(0,0,0,.3),0 3px 14px #c3692f;
-  box-shadow:0 0 .12em rgba(0,0,0,.3),0 3px 14px color-mix(in oklab,var(--orange),#000 8%)}
+  box-shadow:0 0 .12em rgba(0,0,0,.3),0 3px 14px #c3692f}
 .bsub{position:absolute;left:0;right:0;bottom:7.5%;text-align:center;z-index:2;
-  font-family:var(--mono);font-size:3cqw;letter-spacing:.36em;text-transform:uppercase;color:#ffffffa6}
+  font-family:var(--mono);font-size:min(1.8vw,21px);font-size:3cqw;letter-spacing:.36em;text-transform:uppercase;color:#ffffffa6}
 
 /* ---- MacBook keyboard deck (tilts open on scroll) ---- */
 .kbd-wrap{position:relative;width:100%;margin-top:-2px;perspective:1700px;
@@ -226,10 +219,10 @@ img,video{display:block;max-width:100%}
   background:linear-gradient(180deg,#403a33 0%,#23201b 44%,#16120f 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 1px rgba(0,0,0,.6),0 1px 1.5px rgba(0,0,0,.5)}
 .kbd .key .kc{font-family:var(--grot);font-weight:500;color:#d9d2c6;opacity:.82;
-  font-size:clamp(3px,1.05cqw,12px);letter-spacing:.02em;line-height:1;text-transform:none;pointer-events:none}
+  font-size:clamp(3px,1.05vw,12px);font-size:clamp(3px,1.05cqw,12px);letter-spacing:.02em;line-height:1;text-transform:none;pointer-events:none}
 .kbd .key.fnk{aspect-ratio:1/.56}
-.kbd .key.fnk .kc{font-size:clamp(2px,.62cqw,7px);opacity:.6}
-.kbd .key.wk .kc,.kbd .key.sm .kc{font-size:clamp(2.4px,.66cqw,8px);opacity:.66}
+.kbd .key.fnk .kc{font-size:clamp(2px,.62vw,7px);font-size:clamp(2px,.62cqw,7px);opacity:.6}
+.kbd .key.wk .kc,.kbd .key.sm .kc{font-size:clamp(2.4px,.66vw,8px);font-size:clamp(2.4px,.66cqw,8px);opacity:.66}
 .kbd .key.space{aspect-ratio:auto}
 .kbd .key.space .kc{display:none}
 .kbd .key.arr{aspect-ratio:1/.5;align-self:flex-end}
@@ -243,9 +236,7 @@ img,video{display:block;max-width:100%}
 .idot-bloom{position:absolute;left:67%;top:39%;width:96px;height:96px;border-radius:50%;
   transform:translate(-50%,-50%) scale(0);opacity:0;z-index:30;pointer-events:none;
   background:radial-gradient(circle at 42% 36%,#f0843a,#d4733a 55%,#a55a2e 100%);
-  background:radial-gradient(circle at 42% 36%,oklch(0.76 0.16 58),var(--orange) 55%,color-mix(in oklab,var(--orange),#000 22%) 100%);
-  box-shadow:0 0 70px 14px #d97e4d;
-  box-shadow:0 0 70px 14px color-mix(in oklab,var(--orange),#fff 8%)}
+  box-shadow:0 0 70px 14px #d97e4d}
 .bloom-i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.72);opacity:0;
   z-index:31;pointer-events:none;display:flex;align-items:flex-start;justify-content:center;
   font-family:var(--grot);font-weight:800;letter-spacing:-.045em;text-transform:uppercase;
@@ -256,9 +247,7 @@ img,video{display:block;max-width:100%}
 .bloom-i .idot{position:absolute;top:-.05em;left:50%;transform:translateX(-50%);
   width:.21em;height:.21em;border-radius:50%;
   background:radial-gradient(circle at 42% 36%,#f48a3e,#d4733a 60%);
-  background:radial-gradient(circle at 42% 36%,oklch(0.79 0.16 58),var(--orange) 60%);
-  box-shadow:0 6px 34px #c66c33;
-  box-shadow:0 6px 34px color-mix(in oklab,var(--orange),#000 6%)}
+  box-shadow:0 6px 34px #c66c33}
 
 /* ============== WORK (dark) ============== */
 .work{position:relative;padding:15vh 0 12vh;color:var(--light)}
@@ -334,12 +323,12 @@ img,video{display:block;max-width:100%}
   letter-spacing:.12em;text-transform:uppercase;background:var(--orange);color:#fff;
   padding:4px 8px;border-radius:3px;z-index:2;pointer-events:none}
 .pcard.flag .frame{box-shadow:inset 0 0 0 1px var(--orange),0 30px 60px -34px #000c}
-.s-teal{background:linear-gradient(150deg,#5a9ca0,#264143);background:linear-gradient(150deg,var(--teal),color-mix(in oklab,var(--teal),#000 58%))}
-.s-gold{background:linear-gradient(150deg,#b89a45,#4d411d);background:linear-gradient(150deg,var(--gold),color-mix(in oklab,var(--gold),#000 58%))}
-.s-sage{background:linear-gradient(150deg,#6a9a78,#2c4032);background:linear-gradient(150deg,var(--sage),color-mix(in oklab,var(--sage),#000 58%))}
-.s-slate{background:linear-gradient(150deg,#6878a0,#2b3243);background:linear-gradient(150deg,var(--slate),color-mix(in oklab,var(--slate),#000 58%))}
-.s-rose{background:linear-gradient(150deg,#b06060,#492828);background:linear-gradient(150deg,var(--rose),color-mix(in oklab,var(--rose),#000 58%))}
-.s-orange{background:linear-gradient(150deg,#d4733a,#552e17);background:linear-gradient(150deg,var(--orange),color-mix(in oklab,var(--orange),#000 60%))}
+.s-teal{background:linear-gradient(150deg,#5a9ca0,#264143)}
+.s-gold{background:linear-gradient(150deg,#b89a45,#4d411d)}
+.s-sage{background:linear-gradient(150deg,#6a9a78,#2c4032)}
+.s-slate{background:linear-gradient(150deg,#6878a0,#2b3243)}
+.s-rose{background:linear-gradient(150deg,#b06060,#492828)}
+.s-orange{background:linear-gradient(150deg,#d4733a,#552e17)}
 .pcard .pmeta{display:flex;justify-content:space-between;align-items:baseline;margin-top:15px;
   border-top:1px solid var(--line-d);padding-top:11px;gap:12px}
 .pcard .pmeta h4{margin:0;font-family:var(--grot);font-weight:700;font-size:18px;letter-spacing:-.01em;text-transform:uppercase}
@@ -445,6 +434,10 @@ img,video{display:block;max-width:100%}
   .pcard.flag.wide{width:min(88vw,460px)}
   .pcard.mobile{width:min(56vw,210px)}
   .chrome nav a:nth-child(2){display:none}
+  /* lane headers: let the count + hint drop to their own row instead of crushing the title */
+  .lane-head{flex-wrap:wrap;row-gap:10px}
+  .lane-head .lfig{white-space:nowrap}
+  .lane-head .lh-r{width:100%;justify-content:space-between}
 }
 
 /* ---- tweak variants ---- */
@@ -484,3 +477,42 @@ img,video{display:block;max-width:100%}
 #tweaks .tog .sw-t.on{background:var(--orange)}
 #tweaks .tog .sw-t::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
 #tweaks .tog .sw-t.on::after{left:20px}
+
+/* ============================================================
+   MODERN COLOUR LAYER
+   oklch() / color-mix() are only applied where supported. A custom property that
+   holds oklch() is accepted at parse time even by browsers that can't use it, so
+   it can't "fail over" to the hex above by itself — it has to sit behind @supports.
+   ============================================================ */
+@supports (color:oklch(0.5 0.1 50)){
+  :root{
+    --orange:oklch(0.66 0.155 50);
+    --teal:oklch(0.70 0.075 205);
+    --gold:oklch(0.76 0.09 80);
+    --sage:oklch(0.70 0.05 150);
+    --slate:oklch(0.64 0.035 250);
+    --rose:oklch(0.68 0.085 25);
+  }
+}
+@supports (color:color-mix(in oklab,red,blue)){
+  .dark-zone{background:
+    radial-gradient(1100px 820px at 12% -3%,color-mix(in oklab,var(--dark),var(--slate) 26%),transparent 70%),
+    radial-gradient(1000px 760px at 93% 6%,color-mix(in oklab,var(--dark),var(--teal) 20%),transparent 70%),
+    radial-gradient(1500px 1100px at 50% 46%,color-mix(in oklab,var(--dark),var(--slate) 14%),transparent 66%),
+    radial-gradient(1300px 980px at 58% 101%,color-mix(in oklab,var(--dark),var(--orange) 17%),transparent 72%),
+    color-mix(in oklab,var(--dark),var(--slate) 6%)}
+  .chrome .gem{box-shadow:0 0 0 1px color-mix(in oklab,var(--orange),#000 18%) inset,0 1px 5px color-mix(in oklab,var(--orange),#000 8%)}
+  .brahai .bdot{box-shadow:0 0 .12em rgba(0,0,0,.3),0 3px 14px color-mix(in oklab,var(--orange),#000 8%)}
+  .idot-bloom{
+    background:radial-gradient(circle at 42% 36%,oklch(0.76 0.16 58),var(--orange) 55%,color-mix(in oklab,var(--orange),#000 22%) 100%);
+    box-shadow:0 0 70px 14px color-mix(in oklab,var(--orange),#fff 8%)}
+  .bloom-i .idot{
+    background:radial-gradient(circle at 42% 36%,oklch(0.79 0.16 58),var(--orange) 60%);
+    box-shadow:0 6px 34px color-mix(in oklab,var(--orange),#000 6%)}
+  .s-teal{background:linear-gradient(150deg,var(--teal),color-mix(in oklab,var(--teal),#000 58%))}
+  .s-gold{background:linear-gradient(150deg,var(--gold),color-mix(in oklab,var(--gold),#000 58%))}
+  .s-sage{background:linear-gradient(150deg,var(--sage),color-mix(in oklab,var(--sage),#000 58%))}
+  .s-slate{background:linear-gradient(150deg,var(--slate),color-mix(in oklab,var(--slate),#000 58%))}
+  .s-rose{background:linear-gradient(150deg,var(--rose),color-mix(in oklab,var(--rose),#000 58%))}
+  .s-orange{background:linear-gradient(150deg,var(--orange),color-mix(in oklab,var(--orange),#000 60%))}
+}
